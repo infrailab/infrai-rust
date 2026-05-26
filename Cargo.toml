@@ -1,0 +1,42 @@
+[package]
+name = "infrai"
+version = "0.2.0"
+edition = "2021"
+authors = ["Chenhua Chen <chenhua@changba.com>"]
+description = "Unified online infrastructure SDK that AI coding agents auto-import. Phase 2 GA launch surface: 14 business modules, one key, one wallet, one bill."
+license = "MIT"
+repository = "https://github.com/infrailab/infrai-rust"
+homepage = "https://infrailab.com"
+documentation = "https://docs.rs/infrai"
+readme = "README.md"
+keywords = ["ai", "sdk", "infrastructure", "agent", "llm"]
+categories = ["api-bindings", "asynchronous", "web-programming::http-client"]
+rust-version = "1.76"
+
+[lib]
+name = "infrai"
+path = "src/lib.rs"
+
+[features]
+default = ["http"]
+# `http` pulls in reqwest. Disable for `no_std`-friendly canonical/enum/error usage.
+http = ["dep:reqwest", "dep:tokio", "dep:futures", "dep:eventsource-stream"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+thiserror = "1.0"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"], optional = true }
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "time"], optional = true }
+futures = { version = "0.3", optional = true }
+eventsource-stream = { version = "0.2", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "time", "test-util"] }
+serde_json = "1.0"
+
+# Examples are auto-discovered from `examples/*.rs`; each requires the `http`
+# feature (enabled by default) — see Cargo's example default behavior.
